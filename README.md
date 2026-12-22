@@ -1,8 +1,8 @@
 # Shiba Auto — Landing Page
 
-Trang giới thiệu Shiba Auto — auto VLCM cho cả bản Client và Web H5 (Võ Lâm Chi Mộng, Võ Lâm Chân Mệnh, Mộng Chí Tôn, Mộng Kiếm Hiệp), giới thiệu hai phiên bản: V1 (ứng dụng Windows) và V2 (Windows, Linux, VPS).
+Trang giới thiệu Shiba Auto, auto cho Mộng Kiếm Hiệp, Mộng Chí Tôn, Võ Lâm Chân Mệnh, Võ Lâm Cửu Mệnh.
 
-Toàn bộ trang nằm trong một file `index.html` duy nhất: HTML, CSS và JS viết chung, không cần build, không phụ thuộc package nào. Font lấy từ Google Fonts qua CDN.
+HTML, CSS và JS nằm chung trong `index.html`, không cần build. Ảnh giao diện nằm ở `shots/`, phải đưa lên hosting cùng `index.html`. Font lấy từ Google Fonts qua CDN.
 
 ## Chạy thử
 
@@ -14,33 +14,35 @@ python -m http.server 8000
 
 Rồi vào http://localhost:8000
 
-## Cần thay trước khi đưa lên mạng
+## Ảnh giao diện
 
-`index.html` không còn comment, nên tìm theo các chuỗi dưới đây:
+`shots/` là ảnh chụp giao diện thật của dashboard với tài khoản mẫu, không phải tài khoản thật. Khi giao diện auto đổi thì chụp lại:
 
-| Tìm | Nội dung cần thay |
-| --- | --- |
-| `Hướng dẫn cài đặt` | Link hướng dẫn sử dụng (footer, đang trỏ `#batdau`) |
-| `Shiba Auto V1 &amp; V2 · Client` | Badge ở hero, thêm số phiên bản nếu muốn |
+```powershell
+pip install playwright pillow      # lần đầu, máy cần có Chrome
+python tools/capture.py            # đọc ../VLCM-auto; thư mục khác thì truyền đường dẫn vào sau
+```
+
+Mỗi màn có hai ảnh: `<tên>.webp` cho máy tính, `<tên>-m.webp` cho điện thoại. Tên nhân vật, số liệu mẫu sửa trong `tools/capture.py`.
 
 ## Liên hệ & SEO
 
-- Mọi nút tải Shiba Auto (nav, hero, khối liên hệ) và mọi nút liên hệ (gói bản quyền, FAQ, footer) trỏ về nhóm Zalo `https://zalo.me/g/cuyyjpst6ssfei4cwmlu`.
+- Các nút liên hệ và mã QR trỏ về nhóm Zalo `https://zalo.me/g/cuyyjpst6ssfei4cwmlu`.
 - Mã QR ở khối liên hệ là SVG inline (`<svg class="qr">`) mã hoá đúng link trên. Đổi nhóm thì tạo QR mới (vd. npm `qrcode`: `QRCode.toString(url,{type:'svg'})`) và thay thẻ đó.
-- SEO: `title`, `description`, `keywords`, Open Graph, JSON-LD (`SoftwareApplication` + `FAQPage`). Từ khoá (auto, auto vlcm, mộng chí tôn, mộng kiếm hiệp, võ lâm chân mệnh, võ lâm chi mệnh…) nằm trong thẻ `<meta name="keywords">`.
+- SEO: `title`, `description`, `keywords`, Open Graph, JSON-LD (`SoftwareApplication` + `FAQPage`). Sửa câu hỏi ở mục Hỏi đáp thì sửa cả `FAQPage`.
 
 ## Tuỳ biến
 
-- **Màu sắc**: sửa 3 biến `--amber`, `--amber2`, `--ember` trong `:root` ở đầu phần `<style>`.
-- **Giá bản quyền**: mặc định để "Liên hệ" để không phải sửa trang mỗi lần đổi giá. Muốn hiện giá cố định thì sửa `.price` trong `<section id="banquyen">`.
-- **Ảnh chụp**: hai khung giao diện trong trang được vẽ bằng CSS (class `.shot`), không phải ảnh thật. Có screenshot thì thay bằng thẻ `<img>` vào đúng chỗ đó.
+- **Màu sắc**: sửa các biến trong `:root` ở đầu phần `<style>`.
+- **Danh sách tính năng**: `<section id="tinhnang">`.
+- **Giá**: để "liên hệ" trong mục Hỏi đáp, không ghi số cụ thể.
 
 ## Favicon
 
-Favicon và logo (ở nav + footer) dùng chung ảnh đầu Shiba, nhúng thẳng vào `index.html` dưới dạng base64 nên trang vẫn chạy độc lập một file:
+Favicon và logo (ở nav) dùng chung ảnh đầu Shiba, nhúng thẳng vào `index.html` dưới dạng base64:
 
 - **Favicon** 64×64, nằm trong thẻ `<link rel="icon">`
-- **Logo** 96×96, khai báo một lần trong CSS `.logo .mark` rồi dùng chung cho nav (38px) và footer (34px)
+- **Logo** 96×96, khai báo một lần trong CSS `.logo .mark` rồi dùng ở nav (38px)
 
 | File | Dùng để làm gì |
 | --- | --- |
@@ -94,4 +96,4 @@ Xoá các bản ghi A / CNAME mặc định (trang đỗ của nhà đăng ký) 
 - Thêm trang vào [Google Search Console](https://search.google.com/search-console) (loại Domain, xác minh bằng bản ghi TXT), rồi gửi `https://shiba-auto.com/sitemap.xml`.
 - Làm tương tự với [Bing Webmaster Tools](https://www.bing.com/webmasters) (có thể nhập thẳng từ Search Console).
 
-Các file PNG trong repo không bắt buộc phải lên hosting — thiếu chúng thì trang vẫn chạy, chỉ mất icon khi lưu ra màn hình chính iPhone. Riêng `apple-touch-icon.png` và `shiba-icon-512.png` (ảnh share link) nên để cùng cấp với `index.html`.
+Các file PNG ở thư mục gốc không bắt buộc phải lên hosting — thiếu chúng thì trang vẫn chạy, chỉ mất icon khi lưu ra màn hình chính iPhone. Riêng `apple-touch-icon.png` và `shiba-icon-512.png` (ảnh share link) nên để cùng cấp với `index.html`.
